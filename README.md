@@ -86,21 +86,21 @@ The browser UI should only display state and send player actions. It should not 
 
 
 ## Gameplay Checklist
-Roll shows scattered dice.
-Valid single 1 scores 100.
-Valid single 5 scores 50.
-Invalid selection like 1 + 2 + 5 is rejected.
-Straight 1–6 scores 1500.
-Partial straight 1–5 scores 500.
-Partial straight 2–6 scores 750.
-Three pairs score 1500.
-Two triplets score 2500.
-Four-kind + pair scores 1500.
-No-score roll stays visible briefly, then passes turn.
-Kept dice tray works.
-Hot dice works.
-Bank adds turn score to total.
-Target score ends the game.
+- Roll shows scattered dice.
+- Valid single 1 scores 100.
+- Valid single 5 scores 50.
+- Invalid selection like 1 + 2 + 5 is rejected.
+- Straight 1–6 scores 1500.
+- Partial straight 1–5 scores 500.
+- Partial straight 2–6 scores 750.
+- Three pairs score 1500.
+- Two triplets score 2500.
+- Four-kind + pair scores 1500.
+- No-score roll stays visible briefly, then passes turn.
+- Kept dice tray works.
+- Hot dice works.
+- Bank adds turn score to total.
+- Target score ends the game.
 
 
 ## Requirements
