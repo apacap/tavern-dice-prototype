@@ -1,0 +1,528 @@
+:root {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #f2e4c7;
+  background: #120d09;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(151, 95, 42, 0.26), transparent 32%),
+    linear-gradient(135deg, #130d08, #27190f 55%, #130d08);
+}
+
+button {
+  font-family: inherit;
+  border: 1px solid #9a7541;
+  border-radius: 8px;
+  background: linear-gradient(#4b301b, #2f1e12);
+  color: #f2e4c7;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+button:hover:not(:disabled) {
+  background: linear-gradient(#684123, #3b2414);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.appShell {
+  min-height: 100vh;
+  padding: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tavernPanel {
+  width: min(1080px, 100%);
+  border: 2px solid #9a7541;
+  border-radius: 18px;
+  background:
+    linear-gradient(rgba(54, 35, 20, 0.96), rgba(31, 20, 13, 0.98)),
+    #24160d;
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.55),
+    inset 0 0 40px rgba(0, 0, 0, 0.28);
+  padding: 28px;
+}
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: flex-start;
+  border-bottom: 1px solid rgba(154, 117, 65, 0.65);
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #d2a95f;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.78rem;
+}
+
+h1 {
+  margin: 6px 0;
+  font-size: 3rem;
+  line-height: 1;
+}
+
+h2 {
+  margin-top: 0;
+  color: #e2bd74;
+  font-size: 1.25rem;
+}
+
+.subtitle {
+  margin: 0;
+  color: #cdbb9b;
+}
+
+.opponentBox {
+  min-width: 180px;
+  border: 1px solid rgba(154, 117, 65, 0.65);
+  border-radius: 12px;
+  padding: 14px;
+  background: rgba(18, 12, 8, 0.56);
+}
+
+.opponentBox span {
+  display: block;
+  color: #bfae90;
+  font-size: 0.85rem;
+}
+
+.opponentBox strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.15rem;
+}
+
+.mainGameArea {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 24px;
+}
+
+.centerPanel,
+.rightPanel,
+.bottomActions,
+.lowerLog {
+  border: 1px solid rgba(154, 117, 65, 0.52);
+  border-radius: 14px;
+  background: rgba(16, 10, 7, 0.55);
+}
+
+.centerPanel {
+  padding: 24px;
+}
+
+.rightPanel {
+  padding: 20px;
+}
+
+.turnBanner {
+  border: 1px solid rgba(210, 169, 95, 0.42);
+  border-radius: 10px;
+  background: rgba(77, 48, 26, 0.6);
+  padding: 12px 14px;
+  margin-bottom: 24px;
+  color: #d8c7a8;
+}
+
+.diceSection h2 {
+  margin-bottom: 16px;
+}
+
+.diceTray {
+  min-height: 150px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  border: 1px solid rgba(154, 117, 65, 0.4);
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at center, rgba(111, 70, 34, 0.35), transparent 65%),
+    rgba(8, 5, 3, 0.42);
+  padding: 24px;
+}
+
+.dieButton {
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  border-radius: 12px;
+  background: linear-gradient(#e8d5b0, #b99258);
+  color: #21150c;
+  border: 2px solid #5a391f;
+}
+
+.dieButton:hover:not(:disabled) {
+  background: linear-gradient(#f0dfbf, #caa56a);
+}
+
+.dieSelected {
+  outline: 4px solid #d2a95f;
+  transform: translateY(-4px);
+}
+
+.dieLocked {
+  opacity: 0.5;
+  filter: grayscale(0.4);
+}
+
+.scoreMeta {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(154, 117, 65, 0.4);
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+
+.playerScores {
+  display: grid;
+  gap: 8px;
+}
+
+.playerRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid rgba(154, 117, 65, 0.35);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: rgba(45, 29, 17, 0.65);
+}
+
+.activePlayerRow {
+  border-color: #d2a95f;
+  background: rgba(91, 58, 29, 0.72);
+}
+
+.turnScoreBox {
+  margin-top: 18px;
+  display: grid;
+  gap: 8px;
+}
+
+.turnScoreBox div {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid rgba(154, 117, 65, 0.35);
+  padding-top: 10px;
+}
+
+.bottomActions {
+  margin-top: 24px;
+  padding: 18px;
+}
+
+.actionButtons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.lowerLog {
+  margin-top: 18px;
+  padding: 18px;
+}
+
+.gameLog p {
+  margin-bottom: 0;
+  color: #d8c7a8;
+}
+
+@media (max-width: 860px) {
+  .topBar {
+    flex-direction: column;
+  }
+
+  .mainGameArea {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: 2.35rem;
+  }
+
+  .dieButton {
+    width: 60px;
+    height: 60px;
+    font-size: 1.65rem;
+  }
+}
+
+.diceBoardSection h2 {
+  margin-bottom: 16px;
+}
+
+.diceBoard {
+  position: relative;
+  width: 605px;
+  max-width: 100%;
+  height: 360px;
+  overflow: hidden;
+  border: 3px solid #3a2416;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at center, rgba(255, 222, 157, 0.1), transparent 58%),
+    url("./assets/board.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow:
+    inset 0 0 36px rgba(0, 0, 0, 0.68),
+    0 12px 30px rgba(0, 0, 0, 0.42);
+}
+
+.boardLabel {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  color: rgba(242, 228, 199, 0.55);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.emptyBoardMessage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(242, 228, 199, 0.55);
+  font-size: 1rem;
+  pointer-events: none;
+}
+
+.boardDie {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 2px solid #5a391f;
+  border-radius: 10px;
+  background: linear-gradient(#ead8b6, #b99258);
+  color: #21150c;
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow:
+    0 8px 12px rgba(0, 0, 0, 0.48),
+    inset 0 2px 4px rgba(255, 255, 255, 0.38),
+    inset 0 -3px 4px rgba(0, 0, 0, 0.22);
+  animation: dieAppear 220ms ease-out;
+  transition:
+    left 220ms ease-out,
+    top 220ms ease-out,
+    transform 220ms ease-out,
+    filter 160ms ease,
+    box-shadow 160ms ease;
+  will-change: left, top, transform;
+}
+
+.boardDie:hover {
+  filter: brightness(1.12);
+}
+
+.boardDieSelected {
+  box-shadow:
+    0 0 0 4px rgba(218, 171, 75, 0.95),
+    0 0 22px rgba(218, 171, 75, 0.82),
+    0 8px 12px rgba(0, 0, 0, 0.48),
+    inset 0 2px 4px rgba(255, 255, 255, 0.38),
+    inset 0 -3px 4px rgba(0, 0, 0, 0.22);
+}
+
+@media (max-width: 700px) {
+  .diceBoard {
+    height: 300px;
+  }
+
+  .boardDie {
+    width: 50px;
+    height: 50px;
+    font-size: 1.45rem;
+  }
+}
+.keptDiceTray {
+  margin-top: 18px;
+  border: 1px solid rgba(154, 117, 65, 0.52);
+  border-radius: 12px;
+  background: rgba(16, 10, 7, 0.55);
+  padding: 14px;
+}
+
+.keptDiceHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.keptDiceHeader h2 {
+  margin: 0;
+}
+
+.keptDiceHeader span {
+  color: #cdbb9b;
+  font-size: 0.9rem;
+}
+
+.keptDiceList {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.emptyKeptDice {
+  margin: 0;
+  color: rgba(242, 228, 199, 0.55);
+}
+
+.keptDie {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #5a391f;
+  border-radius: 8px;
+  background: linear-gradient(#d8c29a, #a9824e);
+  color: #21150c;
+  font-size: 1.35rem;
+  font-weight: 700;
+  box-shadow:
+    0 5px 8px rgba(0, 0, 0, 0.38),
+    inset 0 2px 4px rgba(255, 255, 255, 0.28),
+    inset 0 -3px 4px rgba(0, 0, 0, 0.22);
+  opacity: 0.85;
+}
+
+@keyframes dieAppear {
+  from {
+    opacity: 0;
+    scale: 0.72;
+    filter: brightness(1.35);
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+    filter: brightness(1);
+  }
+}
+
+.dieFace {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pip {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #21150c;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18);
+}
+
+.topLeft {
+  top: 12px;
+  left: 12px;
+}
+
+.topRight {
+  top: 12px;
+  right: 12px;
+}
+
+.middleLeft {
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+}
+
+.middleRight {
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+}
+
+.center {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.bottomLeft {
+  bottom: 12px;
+  left: 12px;
+}
+
+.bottomRight {
+  right: 12px;
+  bottom: 12px;
+}
+
+.keptDie .pip {
+  width: 7px;
+  height: 7px;
+}
+
+.keptDie .topLeft {
+  top: 9px;
+  left: 9px;
+}
+
+.keptDie .topRight {
+  top: 9px;
+  right: 9px;
+}
+
+.keptDie .middleLeft {
+  left: 9px;
+}
+
+.keptDie .middleRight {
+  right: 9px;
+}
+
+.keptDie .bottomLeft {
+  bottom: 9px;
+  left: 9px;
+}
+
+.keptDie .bottomRight {
+  right: 9px;
+  bottom: 9px;
+}
