@@ -31,8 +31,8 @@ function createInitialState(): GameState {
   return {
     sessionId: "local-demo-session",
     players: [
-      { id: "player-1", name: "John Skyrim", totalScore: 0 },
-      { id: "player-2", name: "Tavern Rival", totalScore: 0 },
+      { id: "player-1", name: "Ra'vash the Lucky", totalScore: 0 },
+      { id: "player-2", name: "Bjorn Dicehand", totalScore: 0 },
     ],
     activePlayerId: "player-1",
     dice: createInitialDice(),

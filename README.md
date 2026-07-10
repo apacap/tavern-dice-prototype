@@ -102,6 +102,9 @@ Hot dice works.
 Bank adds turn score to total.
 Target score ends the game.
 
+## Screenshot
+
+![Tavern Dice board](screenshots/taverndice4.png)
 
 ## Requirements
 
