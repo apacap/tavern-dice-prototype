@@ -5,11 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:browser": "vite --mode browser",
     "build": "tsc -b && vite build",
+    "build:browser": "tsc -b && vite build --mode browser",
+    "test": "vitest",
     "lint": "eslint .",
-    "preview": "vite preview",
-    "test": "vitest"
-  },
+    "preview": "vite preview"
+},
   "dependencies": {
     "@discord/embedded-app-sdk": "^2.5.0",
     "react": "^19.2.7",
