@@ -11,6 +11,7 @@
     "test": "vitest"
   },
   "dependencies": {
+    "@discord/embedded-app-sdk": "^2.5.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7"
   },
