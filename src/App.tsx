@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import "./App.css";
 
 import type { Die, GameState } from "./core/types";
+import { DiscordParticipants } from "./ui/DiscordParticipants";
 import {
   bankScore,
   confirmSelection,
@@ -15,6 +16,7 @@ import { ScorePanel } from "./ui/ScorePanel";
 import { ActionButtons } from "./ui/ActionButtons";
 import { GameLog } from "./ui/GameLog";
 import { KeptDiceTray } from "./ui/KeptDiceTray";
+
 
 function createInitialDice(): Die[] {
   return [
@@ -107,6 +109,7 @@ useEffect(() => {
 
   return (
     <main className="appShell">
+      <DiscordParticipants />
       <section className="tavernPanel">
         <header className="topBar">
           <div>
